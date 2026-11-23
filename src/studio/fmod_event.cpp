@@ -3,6 +3,7 @@
 #include "helpers/common.h"
 #include "helpers/maths.h"
 #include "fmod_event.h"
+#include "helpers/played_log.h"
 
 using namespace godot;
 
@@ -122,6 +123,7 @@ void FmodEvent::release() const {
 }
 
 void FmodEvent::start() const {
+    played_log::note(_wrapped); // every event start (one-shots, emitters, instances) funnels through here
     ERROR_CHECK(_wrapped->start());
 }
 
